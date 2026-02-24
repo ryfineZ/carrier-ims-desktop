@@ -1,0 +1,358 @@
+:root {
+  font-family:
+    "PingFang SC",
+    "Hiragino Sans GB",
+    "Noto Sans SC",
+    "Microsoft YaHei",
+    sans-serif;
+  color: #eaf2ff;
+  background:
+    radial-gradient(1200px 600px at 20% -20%, #345394 0%, transparent 62%),
+    radial-gradient(900px 500px at 95% 8%, #173059 0%, transparent 60%),
+    #0e1831;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  min-height: 100vh;
+}
+
+.desktop-root {
+  min-height: 100vh;
+  padding: 18px 14px;
+  display: flex;
+  justify-content: center;
+}
+
+.phone-layout {
+  width: min(980px, 100%);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.hero-card {
+  background: linear-gradient(140deg, rgba(39, 68, 120, 0.93), rgba(25, 45, 90, 0.92));
+  border: 1px solid rgba(130, 168, 255, 0.24);
+  border-radius: 18px;
+  padding: 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: 0 10px 28px rgba(2, 7, 24, 0.34);
+}
+
+.hero-logo {
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
+  background: linear-gradient(135deg, #5f95ff, #2f68d7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 24px;
+  color: #ffffff;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18);
+}
+
+.hero-text h1 {
+  margin: 0;
+  font-size: clamp(20px, 2vw, 30px);
+  line-height: 1.2;
+  letter-spacing: 0.2px;
+}
+
+.hero-text p {
+  margin: 4px 0 0;
+  color: #b9caf5;
+  font-size: 13px;
+}
+
+.card {
+  background: linear-gradient(160deg, rgba(18, 33, 66, 0.92), rgba(14, 26, 53, 0.92));
+  border: 1px solid rgba(121, 160, 248, 0.18);
+  border-radius: 16px;
+  padding: 14px;
+  box-shadow: 0 8px 22px rgba(2, 8, 26, 0.32);
+}
+
+.card.compact {
+  padding-top: 12px;
+  padding-bottom: 12px;
+}
+
+.card h2 {
+  margin: 0;
+  font-size: 19px;
+}
+
+.card-title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.text-button {
+  border: 1px solid rgba(116, 157, 250, 0.32);
+  border-radius: 10px;
+  background: rgba(18, 40, 84, 0.72);
+  color: #d9e6ff;
+  padding: 7px 11px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.text-button:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+
+.kv-list {
+  margin-top: 10px;
+  display: grid;
+  gap: 8px;
+}
+
+.kv-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: rgba(14, 26, 53, 0.68);
+  border: 1px solid rgba(95, 137, 231, 0.2);
+  color: #d8e5ff;
+  font-size: 14px;
+}
+
+.kv-item strong {
+  color: #f4f8ff;
+}
+
+.state-ok {
+  color: #61dfac;
+}
+
+.state-error {
+  color: #ff8a8a;
+}
+
+.device-selector {
+  margin-top: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.device-chip {
+  min-width: 245px;
+  flex: 1;
+  border: 1px solid rgba(95, 137, 231, 0.24);
+  border-radius: 11px;
+  background: rgba(16, 29, 61, 0.8);
+  color: #d8e6ff;
+  padding: 9px 10px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.device-chip.active {
+  border-color: rgba(119, 195, 255, 0.76);
+  box-shadow: inset 0 0 0 1px rgba(116, 188, 255, 0.4);
+}
+
+.chip-title {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.chip-subtitle {
+  display: block;
+  margin-top: 3px;
+  font-size: 12px;
+  color: #acc3f4;
+}
+
+.hint-text {
+  margin: 8px 0 0;
+  color: #afc3ef;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.action-grid {
+  margin-top: 12px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.action-button {
+  border: 1px solid rgba(96, 145, 255, 0.24);
+  border-radius: 12px;
+  padding: 11px 12px;
+  background: rgba(23, 44, 89, 0.88);
+  color: #e6efff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+.action-button.primary {
+  background: linear-gradient(135deg, #2765dd, #1f56bf);
+  border-color: rgba(151, 188, 255, 0.4);
+}
+
+.action-button.warn {
+  background: linear-gradient(135deg, #8a5f2b, #7a501e);
+  border-color: rgba(255, 211, 146, 0.4);
+}
+
+.action-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.action-button:not(:disabled):hover {
+  transform: translateY(-1px);
+}
+
+.feature-groups {
+  margin-top: 10px;
+  display: grid;
+  gap: 9px;
+}
+
+.feature-group {
+  border: 1px solid rgba(99, 138, 232, 0.2);
+  background: rgba(15, 28, 58, 0.72);
+  border-radius: 12px;
+  padding: 10px;
+}
+
+.feature-group h3 {
+  margin: 0;
+  font-size: 14px;
+  color: #bdd3ff;
+}
+
+.feature-row {
+  margin-top: 8px;
+  border-top: 1px solid rgba(104, 140, 226, 0.16);
+  padding-top: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.feature-name {
+  margin: 0;
+  color: #f0f5ff;
+  font-size: 14px;
+}
+
+.feature-desc {
+  margin: 3px 0 0;
+  color: #aac0ee;
+  font-size: 12px;
+}
+
+.feature-tag {
+  flex-shrink: 0;
+  border: 1px solid rgba(101, 153, 255, 0.34);
+  color: #d4e5ff;
+  padding: 4px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+}
+
+.link-button {
+  margin-top: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 180px;
+  padding: 9px 12px;
+  border-radius: 11px;
+  border: 1px solid rgba(107, 154, 255, 0.4);
+  color: #e7f0ff;
+  text-decoration: none;
+  background: rgba(21, 43, 88, 0.9);
+  font-weight: 600;
+}
+
+.message {
+  border-radius: 11px;
+  padding: 10px 12px;
+  border: 1px solid transparent;
+  font-size: 14px;
+}
+
+.message.success {
+  background: rgba(20, 74, 56, 0.84);
+  border-color: rgba(90, 203, 161, 0.38);
+}
+
+.message.error {
+  background: rgba(93, 36, 46, 0.82);
+  border-color: rgba(243, 112, 133, 0.4);
+}
+
+.message.info {
+  background: rgba(29, 49, 93, 0.86);
+  border-color: rgba(101, 154, 252, 0.34);
+}
+
+.log-panel {
+  margin: 10px 0 0;
+  max-height: 220px;
+  overflow: auto;
+  border-radius: 11px;
+  border: 1px solid rgba(88, 131, 230, 0.22);
+  background: rgba(8, 16, 34, 0.84);
+  padding: 10px;
+  color: #bfd3ff;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+@media (max-width: 860px) {
+  .desktop-root {
+    padding: 12px;
+  }
+
+  .action-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .device-chip {
+    min-width: 100%;
+  }
+
+  .feature-row {
+    flex-direction: column;
+    gap: 6px;
+  }
+}
